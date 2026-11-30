@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shubh Vivah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500&family=Pinyon+Script&family=Noto+Sans+Gujarati:wght@500;700&family=Noto+Serif+Gujarati:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3ee;--sf:#fffdf9;--tx:#3a1a22;--mr:#7a1530;--gd:#b8903a;--tl:#0f4a47;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1216;--sf:#2a1a20;--tx:#f6e6ea;--mr:#f2a7ba;--tl:#8fd6cf}}
+:root[data-theme="dark"]{--bg:#1e1216;--sf:#2a1a20;--tx:#f6e6ea;--mr:#f2a7ba;--tl:#8fd6cf}
+html[lang="en"]{--fd:"Cormorant Garamond",Georgia,serif;--fb:"Jost",system-ui,sans-serif;--fs:"Pinyon Script","Cormorant Garamond",cursive;--nz:56px;--tz:50px;--bs:15px}
+html[lang="gu"]{--fd:"Noto Serif Gujarati",Shruti,serif;--fb:"Noto Sans Gujarati",Shruti,"Nirmala UI",sans-serif;--fs:"Noto Serif Gujarati",Shruti,serif;--nz:34px;--tz:44px;--bs:15px}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 var(--bs)/1.75 var(--fb);overflow-x:hidden}
+body.lock{overflow:hidden;height:100%}
+h1,h2,h3,.sr{font-family:var(--fd);font-weight:700;margin:0;line-height:1.3}
+p{margin:0}
+.mr{color:var(--mr)}.tl{color:var(--tl)}.sm{font-size:13px}.b{font-weight:700}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:linear-gradient(90deg,#d9b45a,#8c1b3a);transform:scaleX(0);transform-origin:left;z-index:30}
+#lg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:30;display:flex;background:var(--sf);border:1px solid var(--gd);border-radius:999px;padding:2px;opacity:0;transition:opacity .8s 1.6s}
+body:not(.lock) #lg{opacity:1}
+#lg button{border:0;background:none;color:var(--mr);font:700 12px var(--fb);padding:4px 11px;border-radius:999px;cursor:pointer}
+#lg button.on{background:var(--mr);color:#fff}
+#pt{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.s{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:56px 22px;max-width:520px;margin:auto;position:relative}
+.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rv{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity 1s var(--d,0s),transform 1s var(--d,0s),filter 1s var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rb{opacity:0;transform:scale(1.2);filter:blur(12px);transition:opacity 1.3s var(--d,0s),transform 1.3s var(--d,0s),filter 1.3s var(--d,0s)}
+.rb.in{opacity:1;transform:none;filter:none}
+.orn{display:block;width:0;height:10px;position:relative;background:linear-gradient(90deg,transparent,var(--gd),transparent) center/100% 1px no-repeat;transition:width 1.4s .2s}
+.orn.in{width:160px}
+.orn::after{content:"";position:absolute;left:50%;top:1px;width:8px;height:8px;margin-left:-4px;background:var(--gd);transform:rotate(45deg)}
+/* gate: closed book */
+#gate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#fde9ec,#e9a9b9);perspective:1300px;transition:opacity 1s .9s}
+#gate.go{opacity:0;pointer-events:none}
+.bk{width:min(72vw,310px);aspect-ratio:3/4.2;position:relative;cursor:pointer;filter:drop-shadow(0 20px 26px rgba(80,10,30,.45));animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+#gate.go .bk{animation:none}
+.bk>div{position:absolute;inset:0;border-radius:6px 14px 14px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.pg{background:#fff8ee;color:#7a1530;font:700 15px var(--fd)}
+.cv{background:linear-gradient(135deg,#8c1b3a,#4f0d25);color:#f3d58a;box-shadow:inset 0 0 0 9px #6d1230,inset 0 0 0 10px #d9b45a;transform-origin:left;transition:transform 1.3s cubic-bezier(.6,.05,.2,1);backface-visibility:hidden;font-family:var(--fd);overflow:hidden}
+#gate.go .cv{transform:rotateY(-168deg)}
+.cv h2{font-size:31px}
+.cv .lt{width:96px;height:96px}
+.lt path{fill:none;stroke:#f3d58a;stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;animation:dw 2.6s .3s ease forwards}
+@keyframes dw{to{stroke-dashoffset:0}}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,240,190,.4) 50%,transparent 62%);transform:translateX(-120%);animation:shn 3.8s 1.5s infinite}
+@keyframes shn{to{transform:translateX(120%)}}
+.hint{position:absolute;bottom:-54px;left:0;right:0;text-align:center;color:#5a0f27;font-weight:700;font-size:13px;animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.08);opacity:.6}}
+/* hero */
+.hero{overflow:hidden}
+.mand{position:absolute;left:50%;top:50%;width:min(150vw,740px);aspect-ratio:1;color:var(--gd);opacity:.2;animation:sp 140s linear infinite;pointer-events:none}
+@keyframes sp{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.arch{position:relative;width:min(82vw,340px);border:2px solid var(--gd);border-radius:999px 999px 16px 16px;padding:46px 18px 30px;background:var(--sf);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--gd);display:flex;flex-direction:column;gap:6px;align-items:center;clip-path:inset(0 0 100% 0);transition:clip-path 2s cubic-bezier(.3,.6,.2,1)}
+.arch.in{clip-path:inset(-10px)}
+.hero .lt2{width:46px;height:46px;color:var(--gd);animation:pp 3s ease-in-out infinite}
+@keyframes pp{50%{transform:scale(1.15);filter:drop-shadow(0 0 6px #e9c660)}}
+.ttl{font-size:var(--tz);color:var(--mr)}
+.nm{font:700 var(--nz)/1.25 var(--fs);background:linear-gradient(100deg,var(--tl) 35%,#c79a36 50%,var(--tl) 65%) 0 0/250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gs 5s linear infinite;padding:0 4px}
+@keyframes gs{to{background-position:-250% 0}}
+.chev{width:12px;height:12px;border:solid var(--mr);border-width:0 2px 2px 0;transform:rotate(45deg);animation:cb 1.4s ease-in-out infinite}
+@keyframes cb{50%{transform:rotate(45deg) translate(5px,5px)}}
+/* pull to reveal */
+.pl{width:min(80vw,320px)}
+.rod{height:14px;border-radius:7px;background:linear-gradient(#ecd27c,#a87d22);position:relative;z-index:2}
+.cl{overflow:hidden;height:0;background:var(--sf);border:1px solid var(--gd);border-top:0;transition:height .7s cubic-bezier(.3,.8,.3,1)}
+.cl.dr{transition:none}
+.ci{height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.dt{font-size:84px;color:var(--mr);line-height:1}
+.tas{width:64px;height:92px;margin:0 auto;touch-action:none;cursor:grab;display:flex;flex-direction:column;align-items:center;animation:bob 1.6s ease-in-out infinite;transition:opacity .6s}
+.tas.off{animation:none;opacity:.3;pointer-events:none}
+.tas i{width:2px;height:34px;background:var(--gd)}
+.tas b{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4a6b8,#8c1b3a);position:relative}
+.tas b::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--gd);animation:rp 2s ease-out infinite}
+.tas u{width:18px;height:26px;background:repeating-linear-gradient(90deg,#8c1b3a 0 2px,#d9b45a 2px 4px);border-radius:0 0 6px 6px}
+@keyframes bob{50%{transform:translateY(10px)}}
+@keyframes rp{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;opacity:0;transform:scale(.9);transition:.9s .5s}
+.cd.on{opacity:1;transform:none}
+.cd div{background:var(--sf);border:1px solid var(--gd);border-radius:12px;padding:8px 0;font-size:11px}
+.cd b{display:block;font:700 28px/1.3 var(--fd);color:var(--mr)}
+.cd b.fl{animation:flp .5s}
+@keyframes flp{from{transform:rotateX(90deg);opacity:0}}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:999px;border:1.5px solid var(--mr);color:var(--mr);background:transparent;font:700 14px var(--fb);text-decoration:none;cursor:pointer}
+.btn .ic{width:18px;height:18px}
+.btn.f{background:var(--mr);color:#fff}
+.btn:active{transform:scale(.96)}
+/* events */
+.car{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;width:100vw;margin-inline:calc(50% - 50vw);padding:14px 17vw 28px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.ec{flex:0 0 min(66vw,272px);scroll-snap-align:center;aspect-ratio:3/4.1;border-radius:26px;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#fff;background:var(--g);position:relative;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.28);will-change:transform}
+.ec::before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.55);border-radius:20px}
+.ec::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.26) 50%,transparent 60%);transform:translateX(-120%);animation:shn 4.5s infinite}
+.eic{width:70px;height:70px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);display:grid;place-items:center;position:relative;margin-bottom:4px}
+.eic .ic{width:38px;height:38px}
+.eic::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #fff;animation:rp 2.4s ease-out infinite}
+.ec h3{font-size:24px}
+.ec .sb{font-size:13px;font-style:italic;opacity:.9}.ec .sb:empty{display:none}
+.ec .dv{width:50px;height:1px;background:rgba(255,255,255,.7);margin:4px 0}
+.ec .tm{font:700 21px var(--fd)}
+.sw{display:inline-block;animation:sw 1.4s ease-in-out infinite}
+@keyframes sw{50%{transform:translateX(8px)}}
+/* cards */
+.card{width:100%;background:var(--sf);border:1px solid var(--gd);border-radius:18px;padding:20px 14px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--gd);display:flex;flex-direction:column;align-items:center;gap:6px}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px;line-height:1.5;color:var(--mr);text-align:left;width:100%}
+.sec{font:700 20px var(--fd);color:var(--tl)}
+.mp{width:100%;border-radius:14px}
+.rt{animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.pin{animation:pb 1.2s ease-in-out infinite}
+@keyframes pb{50%{transform:translateY(-6px)}}
+.pr{transform-box:fill-box;transform-origin:center;animation:rp 2s ease-out infinite}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.mono svg{width:150px;height:84px;fill:none;stroke:var(--gd);stroke-width:2}
+.mono.in .r1{animation:m1 2.2s ease forwards}.mono.in .r2{animation:m2 2.2s ease forwards}
+.mono .r1{transform:translateX(-26px)}.mono .r2{transform:translateX(26px)}
+@keyframes m1{to{transform:none}}@keyframes m2{to{transform:none}}
+.mono p{font:400 34px var(--fs);color:var(--mr);margin-top:-6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}.lt path{stroke-dashoffset:0}}
+</style>
+</head>
+<body class="lock">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lotus" viewBox="0 0 48 48"><path d="M24 6C31 16 31 30 24 40C17 30 17 16 24 6Z"/><path d="M24 14C29 22 29 32 24 40C19 32 19 22 24 14Z" transform="rotate(28 24 40)"/><path d="M24 14C29 22 29 32 24 40C19 32 19 22 24 14Z" transform="rotate(-28 24 40)"/><path d="M24 14C29 22 29 32 24 40C19 32 19 22 24 14Z" transform="rotate(56 24 40)"/><path d="M24 14C29 22 29 32 24 40C19 32 19 22 24 14Z" transform="rotate(-56 24 40)"/><path d="M12 43H36"/></symbol>
+<symbol id="i-mandap" viewBox="0 0 48 48"><path d="M6 19L24 8L42 19Z"/><path d="M11 19V39M37 19V39M5 39H43M17 19v8M24 19v10M31 19v8"/></symbol>
+<symbol id="i-feast" viewBox="0 0 48 48"><circle cx="26" cy="26" r="12"/><circle cx="26" cy="26" r="7"/><path d="M6 8v10a3 3 0 0 0 3 3v17M12 8v13M44 10c-3 3-3 9 0 12v16"/></symbol>
+<symbol id="i-dandiya" viewBox="0 0 48 48"><path d="M10 39L36 11M38 39L12 11"/><circle cx="37" cy="10" r="3"/><circle cx="11" cy="10" r="3"/><path d="M8 42l4-4M40 42l-4-4"/></symbol>
+<symbol id="i-dhol" viewBox="0 0 48 48"><ellipse cx="24" cy="14" rx="14" ry="5"/><path d="M10 14L14 36Q24 43 34 36L38 14M12 21L19 32L24 22L29 32L36 21"/></symbol>
+<symbol id="i-rings" viewBox="0 0 48 48"><circle cx="18" cy="30" r="10"/><circle cx="30" cy="30" r="10"/><path d="M24 6l4 5-4 5-4-5z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44C14 30 10 24 10 18a14 14 0 0 1 28 0c0 6-4 12-14 26z"/><circle cx="24" cy="18" r="5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 20H40M16 6v8M32 6v8M17 29l5 5 9-9"/></symbol>
+<symbol id="i-tel" viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/></symbol>
+<symbol id="i-wa" viewBox="0 0 48 48"><path d="M8 40l3-9A17 17 0 1 1 18 37z"/><path d="M17 24l5 5 9-10"/></symbol>
+<symbol id="i-copy" viewBox="0 0 48 48"><rect x="16" y="16" width="24" height="26" rx="3"/><path d="M12 34V10a2 2 0 0 1 2-2h20"/></symbol>
+</defs></svg>
+<div id="bar"></div>
+<div id="lg"><button data-l="gu">ગુજરાતી</button><button data-l="en">English</button></div>
+<canvas id="pt"></canvas>
+
+<div id="gate"><div class="bk">
+<div class="pg"><span k="gan"></span></div>
+<div class="cv"><svg class="lt" viewBox="0 0 48 48"><path pathLength="1" d="M24 6C31 16 31 30 24 40C17 30 17 16 24 6Z"/><path pathLength="1" d="M24 14C29 22 29 32 24 40C19 32 19 22 24 14Z" transform="rotate(28 24 40)"/><path pathLength="1" d="M24 14C29 22 29 32 24 40C19 32 19 22 24 14Z" transform="rotate(-28 24 40)"/><path pathLength="1" d="M24 14C29 22 29 32 24 40C19 32 19 22 24 14Z" transform="rotate(56 24 40)"/><path pathLength="1" d="M24 14C29 22 29 32 24 40C19 32 19 22 24 14Z" transform="rotate(-56 24 40)"/><path pathLength="1" d="M12 43H36"/></svg><h2 k="cv1"></h2><p class="b" k="cv2"></p><p class="sm" k="cv3"></p></div>
+<p class="hint" k="hint"></p>
+</div></div>
+
+<main>
+<section class="s hero">
+<svg class="mand" viewBox="-100 -100 200 200" aria-hidden="true"><g id="mg" fill="none" stroke="currentColor" stroke-width=".6"></g></svg>
+<p class="b mr sm rv" k="gan"></p>
+<div class="arch">
+<svg class="ic lt2"><use href="#lotus"/></svg>
+<h1 class="ttl rv" style="--d:.9s" k="cv1"></h1>
+<p class="mr sm rv" style="--d:1.3s" k="vr"></p>
+<h2 class="nm rb" style="--d:1.8s" k="n1"></h2>
+<p class="b rv" style="--d:2.2s" k="wd"></p>
+<h2 class="nm rb" style="--d:2.6s" k="n2"></h2>
+</div>
+<div class="chev rv" style="--d:3.2s"></div>
+</section>
+
+<section class="s">
+<p class="mr sm rv" k="m_v"></p>
+<i class="orn"></i>
+<h2 class="ttl tl rv" k="m_t"></h2><p class="b rv" k="m_s"></p>
+<p class="b mr rv" k="m_a"></p>
+<p class="rv" k="m_b"></p>
+<p class="mr b rv" k="m_c"></p>
+<h3 class="nm rb" k="c1"></h3>
+<p class="rv" k="m_d"></p>
+<h3 class="nm rb" k="c2"></h3>
+<p class="rv" k="m_e"></p>
+<i class="orn"></i>
+<p class="mr b rv" k="m_f"></p>
+</section>
+
+<section class="s">
+<h2 class="sec rv" style="font-size:24px" k="p_h"></h2>
+<div class="pl rv">
+<div class="rod"></div>
+<div class="cl" id="cl"><div class="ci"><p class="sm b tl" k="p_l"></p><div class="dt sr" k="p_d"></div><h3 class="mr" k="p_m"></h3><p class="b" k="p_w"></p><p class="sm" k="p_n"></p></div></div>
+<div class="tas" id="tas"><i></i><b></b><u></u></div>
+</div>
+<p class="sm mr rv" id="ph" k="p_x"></p>
+<div class="cd" id="cd"></div>
+<a class="btn" id="cal" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg><span k="cal"></span></a>
+</section>
+
+<section class="s">
+<h2 class="sec rv" style="font-size:24px" k="e_h"></h2><i class="orn"></i>
+<div class="car" id="car"></div>
+<p class="sm mr"><span k="e_sw"></span> <span class="sw">➜</span></p>
+<p class="sm b" k="jay"></p>
+</section>
+
+<section class="s">
+<div class="card rv"><h2 class="sec" k="f_h"></h2><i class="orn"></i><div class="fm" id="fm"></div></div>
+<div class="card rv"><h2 class="sec" k="tah_h"></h2><p class="mr b sm" k="tah"></p><p class="b sm" k="tah_by"></p></div>
+<div class="card rv"><h2 class="sec" k="w_h"></h2><div class="mr b sm" id="wl"></div><i class="orn"></i><h2 class="sec" k="d_h"></h2><div class="mr b sm" id="dl"></div></div>
+<div class="card rv"><h2 class="sec" k="mo_h"></h2><div class="mr b sm" id="ml"></div></div>
+</section>
+
+<section class="s">
+<h2 class="sec rv" style="font-size:24px" k="r_h"></h2>
+<div class="card rv">
+<svg class="mp" viewBox="0 0 260 110" aria-hidden="true"><rect width="260" height="110" rx="14" fill="#f3e6da"/><path d="M0 70H260M90 0V110M170 0V110" stroke="#fff" stroke-width="7"/><path class="rt" d="M24 92C70 30 120 100 200 38" fill="none" stroke="#7a1530" stroke-width="3" stroke-dasharray="6 7"/><circle class="pr" cx="200" cy="40" r="9" fill="none" stroke="#d6334a" stroke-width="2"/><g class="pin"><circle cx="200" cy="30" r="11" fill="#d6334a"/><circle cx="200" cy="30" r="4" fill="#fff"/></g></svg>
+<h2 class="sec" k="r_v"></h2><p class="b mr" k="r_vn"></p><p k="r_va"></p>
+<div class="row"><a class="btn f" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Limbasiya+Hall+Kothariya+Solvent+Rajkot"><svg class="ic"><use href="#i-pin"/></svg><span k="dir"></span></a><button class="btn" id="cp"><svg class="ic"><use href="#i-copy"/></svg><span k="cp"></span></button></div>
+</div>
+<div class="card rv"><h2 class="sec" k="a_h"></h2><p class="b mr" k="a_n"></p><p class="sm" k="a_a"></p>
+<div class="row"><a class="btn" href="tel:+919924523921"><svg class="ic"><use href="#i-tel"/></svg><span k="ph1"></span></a><a class="btn" href="tel:+917778877109"><svg class="ic"><use href="#i-tel"/></svg><span k="ph2"></span></a></div></div>
+<div class="card rv"><h2 class="sec" k="wh_h"></h2><p class="b mr" k="wh_n"></p><p class="sm" k="wh_a"></p></div>
+</section>
+
+<section class="s" id="fin">
+<div class="mono rv"><svg viewBox="0 0 120 70"><circle class="r1" cx="46" cy="35" r="24"/><circle class="r2" cx="74" cy="35" r="24"/></svg><p k="mon"></p></div>
+<h1 class="ttl tl rv" style="font-size:40px" k="m_t"></h1>
+<h2 class="sec rv" style="font-size:24px" k="z_h"></h2>
+<p class="b rv" style="line-height:2" k="z_m"></p>
+<a class="btn f rv" target="_blank" rel="noopener" href="https://wa.me/919924523921?text=OK"><svg class="ic"><use href="#i-wa"/></svg><span k="z_b"></span></a>
+<i class="orn"></i>
+<p class="mr b rv" k="z_w"></p>
+<h2 class="mr rv" style="font-size:30px" k="z_f"></h2>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=Math.random;
+const guN=n=>String(n).replace(/\d/g,d=>'૦૧૨૩૪૫૬૭૮૯'[d]);
+const DEF='en',IC=['i-mandap','i-feast','i-dandiya','i-dhol','i-rings'],GR=['#d99a1f,#a85a0a','#3a9a65,#1b5f43','#a847c4,#d83f75','#ec6a3a,#b52339','#862044,#4f0d25'];
+const T={
+gu:{title:'શુભ વિવાહ – ચિ. રવિ & ચિ. જાનવી',hint:'ખોલવા માટે ટેપ કરો',cv1:'શુભ વિવાહ',cv2:'ચિ. રવિ & ચિ. જાનવી',cv3:'શુભ લગ્ન આમંત્રણ',gan:'॥ શ્રી ગણેશાય નમઃ ॥',
+vr:'સિદ્ધી સિદ્ધી સહિત પધારજો ગૌરી નંદ ગણેશ,<br>સહ કુટુંબ સહિત પધારજો બ્રહ્મા વિષ્ણુ મહેશ',n1:'ચિ. રવિ',wd:'ના શુભ લગ્ન',n2:'ચિ. જાનવી',
+m_v:'રાખી તુજમાં વિશ્વાસ શુભ કાર્ય આરંભુ છું,<br>પાર પાડજો શ્રી ચામુંડા માતાજી એવું તમને પ્રાર્થું છું.',m_t:'પરિણય',m_s:'એક પવિત્ર બન્ધન...',m_a:'શ્રી માન,',
+m_b:'સહર્ષ ખુશાલી સાથ જણાવવાનું કે અમારા કુળદેવી શ્રી ચામુંડા માતાજીની અસીમ કૃપાથી...',m_c:'અ.સૌ. ભારતીબેન તથા શ્રી અશોકભાઈ અરજણભાઈ પિપરોતર ના લાડકવાયા સુપુત્ર...',c1:'ચિ. રવિ',
+m_d:'ના શુભ લગ્ન રાજકોટ નિવાસી અ.સૌ. શોભનાબેન તથા શ્રી સામતભાઈ નગાભાઈ સોલંકીની સુપુત્રી',c2:'ચિ. જાનવી',m_e:'સાથે સવંત ૨૦૮૩ ના માગશર સુદ-૧ ને ગુરૂવાર તા.૧૦-૧૨-૨૦૨૬ ના શુભ દિવસે નિર્ધારેલ છે.',
+m_f:'આ શુભ માંગલિક પ્રસંગે નવદંપતિને આપના શુભ આશિર્વાદ આપવા સહકુટુંબ સાથે પધારી શોભામાં અભિવૃધ્ધિ કરશોજી.',
+p_h:'શુભ દિવસ પ્રગટ કરો',p_l:'શુભ લગ્ન તિથિ',p_d:'૧૦',p_m:'ડિસેમ્બર ૨૦૨૬',p_w:'ગુરૂવાર',p_n:'માગશર સુદ-૧, સવંત ૨૦૮૩',p_x:'ફૂમતું નીચે ખેંચો અથવા ટેપ કરો',cdl:['દિવસ','કલાક','મિનિટ','સેકન્ડ'],cdd:'શુભ દિવસ આવી ગયો છે!',cal:'કેલેન્ડરમાં ઉમેરો',calt:'શુભ વિવાહ – રવિ & જાનવી',
+e_h:'॥ માંગલિક અવસરો ॥',e_sw:'સ્વાઇપ કરો',jay:'॥ જય ચામુંડા માતાજી ॥',
+ev:[['મંડપ રોપણ','','તા.૦૯-૧૨-૨૦૨૬<br>બુધવાર','સવારે ૯ કલાકે'],['ભોજન સમારંભ','','તા.૦૯-૧૨-૨૦૨૬<br>બુધવાર','બપોરે ૧૧:૩૦ કલાકે'],['દાંડીયારાસ','','તા.૦૯-૧૨-૨૦૨૬<br>બુધવાર','રાત્રે ૯ કલાકે'],['જાન પ્રયાણ','','તા.૧૦-૧૨-૨૦૨૬<br>ગુરૂવાર','સવારે ૭ કલાકે'],['હસ્ત મેળાપ','','તા.૧૦-૧૨-૨૦૨૬<br>ગુરૂવાર','સવારે ૧૧ કલાકે']],
+f_h:'॥ લી. સ્નેહાધીન ॥',sn:' પિપરોતર',
+fam:[['સ્વ. અરજણભાઈ દેવાણંદભાઈ','ગં.સ્વ. રતનબેન અરજણભાઈ'],['શ્રી અશોકભાઈ અરજણભાઈ','અ.સૌ. ભારતીબેન અશોકભાઈ'],['શ્રી મુકેશભાઈ અરજણભાઈ','અ.સૌ. જયશ્રીબેન મુકેશભાઈ'],['સ્વ. હમીરભાઈ પુંજાભાઈ','ગં.સ્વ. લાભુબેન હમીરભાઈ'],['શ્રી ભીખુભાઈ આણંદભાઈ','અ.સૌ. અમૃતબેન ભીખુભાઈ'],['શ્રી જેન્તીભાઈ લખમણભાઈ','અ.સૌ. જોશનાબેન જેન્તીભાઈ'],['શ્રી રવિભાઈ ભીખુભાઈ','અ.સૌ. નીરૂપાબેન રવિભાઈ'],['શ્રી તેજસભાઈ જેન્તીભાઈ','અ.સૌ. સીમાબેન તેજસભાઈ']],
+tah_h:'॥ ટહુકો ॥',tah:'થશે આપનું આગમન તો ફુલોમાં સુગંધ પ્રસરાઈ જશે,<br>ઉંચેરા આભમાં ખુશીથી પંખીઓ લહેરાઈ જશે,<br>આપ અમારા કાકા ના લગ્નમાં પધારશો તો<br>સૌનું હૈયું હરખાઈ જશે.',tah_by:'-કિષવ, આરાધ્યા, ધન્વી, યુગ, રીયા.',
+w_h:'સ્વાગત આતુર',wl:['કુ. હિરલબેન અશોકભાઈ','શ્રી હેમાંગભાઈ મુકેશભાઈ','કુ. વૃંદાબેન મુકેશભાઈ'],d_h:'દર્શનાભીલાષી',dl:['શ્રી બાબુભાઈ લખમણભાઈ','શ્રી હીતેશભાઈ લખમણભાઈ','શ્રી યશભાઈ જેન્તીભાઈ','શ્રી દેવભાઈ હમીરભાઈ'],
+mo_h:'મોસાળ પક્ષ',ml:['શ્રી વિજયભાઈ પુંજાભાઈ શીર','શ્રી ધર્મેશભાઈ પુંજાભાઈ શીર','શ્રી અવધેશભાઈ જેઠાભાઈ શીર','શ્રી મયુરભાઈ જેઠાભાઈ શીર'],
+r_h:'કેવી રીતે પહોંચવું',r_v:'શુભ લગ્નસ્થળ',r_vn:'શ્રી સામતભાઈ નગાભાઈ સોલંકી',r_va:'લિંબાસિયા હોલ,<br>કોઠારીયા સોલવન્ટ, રાજકોટ',dir:'દિશા મેળવો',cp:'સરનામું કોપી કરો',cpd:'કોપી થયું',cpt:'લિંબાસિયા હોલ, કોઠારીયા સોલવન્ટ, રાજકોટ',
+a_h:'અવસરનું આંગણું',a_n:'શ્રી અશોકભાઈ અરજણભાઈ પિપરોતર',a_a:'ચંદ્રપાર્ક, શેરી નં.-૩, જ્યોતી CNC ની સામે,<br>મેટોડા, કાલાવડ રોડ, રાજકોટ, (અમારા નિવાસ સ્થાને)',ph1:'૯૯૨૪૫૨૩૯૨૧',ph2:'૭૭૭૮૮૭૭૧૦૯',
+wh_h:'શુભેચ્છક',wh_n:'રાધે મોબાઇલ',wh_a:'જાફર ચા વાડી શેરી, ગેટ નં.-૨ ની સામે, મેટોડા, રાજકોટ<br>રવિભાઈ ૭૭૭૮૮૭૭૧૦૯',
+mon:'ર & જ',z_h:'“ ડિજીટલ આમંત્રણ ”',z_m:'વોટસએપ દ્વારા મોકલી રહ્યા છીએ.<br>તો આ આમંત્રણને રૂબરૂ મળ્યા તુલ્ય સમજી<br>અંતરના આર્શિવાદ આપવા લગ્ન પ્રસંગે જરૂરથી પધારશોજી,<br>તેમજ સ્નેહી શ્રી આ કાર્ડ વાંચી OK નો<br>મેસેજ કરવા નમ્ર વિનંતી.',z_b:'OK મેસેજ મોકલો',z_w:'...આપના આગમનની પ્રતિક્ષામાં...',z_f:'પિપરોતર પરિવાર'},
+en:{title:'Shubh Vivah – Ravi & Janvi',hint:'Tap to open',cv1:'Shubh Vivah',cv2:'Ravi & Janvi',cv3:'A Wedding Invitation',gan:'|| Shree Ganeshay Namah ||',
+vr:'O Ganesha, beloved son of Gauri, come with Riddhi and Siddhi.<br>Come with your family, O Brahma, Vishnu and Mahesh.',n1:'Ravi',wd:'weds',n2:'Janvi',
+m_v:'With faith in you, I begin this auspicious work.<br>Shree Chamunda Mataji, I pray that you see it through.',m_t:'Parinay',m_s:'A sacred bond…',m_a:'Respected Sir / Madam,',
+m_b:'With joy, we share that by the boundless grace of our family deity, Shree Chamunda Mataji…',m_c:'the beloved son of Smt. Bharatiben and Shri Ashokbhai Arjanbhai Piprotar…',c1:'Chi. Ravi',
+m_d:'is to be married to the daughter of Smt. Shobhnaben and Shri Samatbhai Nagabhai Solanki, residents of Rajkot…',c2:'Chi. Janvi',m_e:'The auspicious day has been fixed as Thursday, 10 December 2026 (Magshar Sud-1, Samvat 2083).',
+m_f:'On this joyous occasion, we humbly request you to join us with your family, bless the newlyweds, and add to the glory of the celebration.',
+p_h:'Reveal the auspicious day',p_l:'Wedding date',p_d:'10',p_m:'December 2026',p_w:'Thursday',p_n:'Magshar Sud-1, Samvat 2083',p_x:'Pull the tassel down, or tap it',cdl:['Days','Hours','Minutes','Seconds'],cdd:'The auspicious day has arrived!',cal:'Add to calendar',calt:'Shubh Vivah – Ravi & Janvi',
+e_h:'Auspicious Occasions',e_sw:'Swipe',jay:'|| Jay Chamunda Mataji ||',
+ev:[['Mandap Ropan','Raising of the mandap','Wednesday<br>9 December 2026','9:00 AM'],['Bhojan Samarambh','The wedding feast','Wednesday<br>9 December 2026','11:30 AM'],['Dandiya Raas','Garba &amp; dandiya night','Wednesday<br>9 December 2026','9:00 PM'],['Jaan Prayan','Baraat departure','Thursday<br>10 December 2026','7:00 AM'],['Hast Melap','The joining of hands','Thursday<br>10 December 2026','11:00 AM']],
+f_h:'With Love &amp; Regards',sn:' Piprotar',
+fam:[['Late Arjanbhai Devanandbhai','Gan. Sva. Ratanben Arjanbhai'],['Shri Ashokbhai Arjanbhai','Smt. Bharatiben Ashokbhai'],['Shri Mukeshbhai Arjanbhai','Smt. Jayshreeben Mukeshbhai'],['Late Hamirbhai Punjabhai','Gan. Sva. Labhuben Hamirbhai'],['Shri Bhikhubhai Anandbhai','Smt. Amrutben Bhikhubhai'],['Shri Jentibhai Lakhmanbhai','Smt. Joshnaben Jentibhai'],['Shri Ravibhai Bhikhubhai','Smt. Nirupaben Ravibhai'],['Shri Tejasbhai Jentibhai','Smt. Seemaben Tejasbhai']],
+tah_h:'Tahuko',tah:'When you come, the air will fill with the fragrance of flowers,<br>and birds will dance joyfully across the high skies.<br>If you grace our uncle’s wedding,<br>every heart will be filled with joy.',tah_by:'– Kishav, Aradhya, Dhanvi, Yug, Riya',
+w_h:'Eager to Welcome You',wl:['Ku. Hiralben Ashokbhai','Shri Hemangbhai Mukeshbhai','Ku. Vrundaben Mukeshbhai'],d_h:'Longing to See You',dl:['Shri Babubhai Lakhmanbhai','Shri Hiteshbhai Lakhmanbhai','Shri Yashbhai Jentibhai','Shri Devbhai Hamirbhai'],
+mo_h:'Maternal Family (Mosal Paksh)',ml:['Shri Vijaybhai Punjabhai Shir','Shri Dharmeshbhai Punjabhai Shir','Shri Avdheshbhai Jethabhai Shir','Shri Mayurbhai Jethabhai Shir'],
+r_h:'How to Reach',r_v:'Wedding Venue',r_vn:'Shri Samatbhai Nagabhai Solanki',r_va:'Limbasiya Hall,<br>Kothariya Solvent, Rajkot',dir:'Get directions',cp:'Copy address',cpd:'Copied',cpt:'Limbasiya Hall, Kothariya Solvent, Rajkot',
+a_h:'The Courtyard of Celebration',a_n:'Shri Ashokbhai Arjanbhai Piprotar',a_a:'Chandrapark, Street No. 3, opposite Jyoti CNC,<br>Metoda, Kalavad Road, Rajkot (our residence)',ph1:'99245 23921',ph2:'77788 77109',
+wh_h:'Well-wisher',wh_n:'Radhe Mobile',wh_a:'Jafar Cha Vadi Street, opposite Gate No. 2, Metoda, Rajkot<br>Ravibhai 77788 77109',
+mon:'R &amp; J',z_h:'Digital Invitation',z_m:'We are sending this invitation on WhatsApp.<br>Please accept it as a personal invitation and join us<br>to bless the couple. Kindly reply with an “OK”<br>after reading this card.',z_b:'Send OK on WhatsApp',z_w:'Awaiting your presence…',z_f:'Piprotar Family'}};
+let L=DEF;{const h=location.hash.slice(1);if(h==='en'||h==='gu')L=h}
+/* language */
+function setL(l){L=l;const d=T[l],S=d.sn;document.documentElement.lang=l;document.title=d.title;
+$$('[k]').forEach(e=>e.innerHTML=d[e.getAttribute('k')]);
+$('#fm').innerHTML=d.fam.map(r=>r.map(n=>`<span>${n}${S}</span>`).join('')).join('');
+$('#wl').innerHTML=d.wl.map(n=>`<p>${n}${S}</p>`).join('');$('#dl').innerHTML=d.dl.map(n=>`<p>${n}${S}</p>`).join('');$('#ml').innerHTML=d.ml.map(n=>`<p>${n}</p>`).join('');
+$('#car').innerHTML=d.ev.map((e,i)=>`<div class="ec" style="background:linear-gradient(160deg,${GR[i]})"><div class="eic"><svg class="ic"><use href="#${IC[i]}"/></svg></div><h3>${e[0]}</h3><p class="sb">${e[1]}</p><span class="dv"></span><p class="b">${e[2]}</p><p class="tm">${e[3]}</p></div>`).join('');
+$('#cd').innerHTML=d.cdl.map(x=>`<div><b>0</b>${x}</div>`).join('');
+$$('#lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(d.calt)+'&dates=20261210T053000Z/20261210T083000Z&location='+encodeURIComponent('Limbasiya Hall, Kothariya Solvent, Rajkot');
+tilt();tick()}
+$$('#lg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+/* mandala */
+{const g=$('#mg');let s='';for(let i=0;i<12;i++)s+=`<path d="M0 -92C16 -62 16 -30 0 -4C-16 -30 -16 -62 0 -92Z" transform="rotate(${i*30})"/>`;g.innerHTML=s+'<circle r="94"/><circle r="60"/><circle r="30"/>'}
+/* petals + sparkles */
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('#pt'),cx=cv.getContext('2d'),col=['#f4a6b8','#f9cdd7','#e9b949','#ffffff'];
+let w,h,P=[],SP=[];
+const rs=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight};rs();addEventListener('resize',rs);
+const mk=(top,fast)=>({x:R()*w,y:top?-20-R()*h*.5:R()*h,r:4+R()*6,vy:(.5+R())*(fast?3:1),vx:R()-.5,a:R()*6,va:(R()-.5)*.06,c:col[R()*4|0],t:!!fast});
+for(let i=0;i<20;i++)P.push(mk(0));for(let i=0;i<24;i++)SP.push({x:R()*w,y:R()*h,r:1+R()*2,p:R()*6});
+const burst=n=>{if(!rm)for(let i=0;i<(n||60);i++)P.push(mk(1,1))};
+function loop(){cx.clearRect(0,0,w,h);const t=Date.now()/600;
+SP.forEach(s=>{cx.globalAlpha=.2+.6*Math.abs(Math.sin(t+s.p));cx.fillStyle='#e9c660';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});
+for(let i=P.length-1;i>=0;i--){const q=P[i];q.y+=q.vy;q.x+=q.vx+Math.sin(q.y/40)*.4;q.a+=q.va;
+if(q.y>h+20){if(q.t){P.splice(i,1);continue}q.y=-20;q.x=R()*w}
+cx.save();cx.translate(q.x,q.y);cx.rotate(q.a);cx.scale(1,.6);cx.globalAlpha=.7;cx.fillStyle=q.c;cx.beginPath();cx.ellipse(0,0,q.r,q.r*1.5,0,0,7);cx.fill();cx.restore()}
+requestAnimationFrame(loop)}
+if(!rm)loop();
+/* reveal on scroll */
+function startReveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+$('.arch').classList.add('in');$$('.rv,.rb,.orn').forEach(el=>io.observe(el));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){burst(80);o.disconnect()}},{threshold:.5}).observe($('#fin'))}
+/* gate */
+$('#gate').onclick=()=>{$('#gate').classList.add('go');document.body.classList.remove('lock');setTimeout(()=>{startReveal();burst(70)},1000)};
+/* progress bar */
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#bar').style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+/* pull to reveal */
+const cl=$('#cl'),tas=$('#tas'),H=250;let p=0,sy=0,sp=0,dr=false,mv=false,done=false;
+const set=v=>{p=Math.max(0,Math.min(1,v));cl.style.height=p*H+'px'};
+function reveal(){if(done)return;done=true;set(1);tas.classList.add('off');$('#cd').classList.add('on');$('#ph').style.opacity=0;burst(100)}
+tas.addEventListener('pointerdown',e=>{dr=true;mv=false;sy=e.clientY;sp=p;cl.classList.add('dr');tas.setPointerCapture(e.pointerId)});
+tas.addEventListener('pointermove',e=>{if(dr){if(Math.abs(e.clientY-sy)>6)mv=true;set(sp+(e.clientY-sy)/H)}});
+const end=()=>{if(!dr)return;dr=false;cl.classList.remove('dr');if(mv)p>.5?reveal():set(0)};
+tas.addEventListener('pointerup',end);tas.addEventListener('pointercancel',end);
+tas.addEventListener('click',()=>{if(!mv)reveal()});
+/* countdown to Hast Melap */
+const T0=new Date('2026-12-10T11:00:00+05:30');
+function tick(){const d=T0-Date.now(),c=$('#cd');if(d<=0){c.innerHTML=`<p class="sr mr" style="grid-column:1/-1">${T[L].cdd}</p>`;return}
+const v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+c.querySelectorAll('b').forEach((b,i)=>{const s=L==='gu'?guN(v[i]):String(v[i]);if(b.textContent!==s){b.textContent=s;b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl')}})}
+setInterval(tick,1000);
+/* 3D event cards */
+function tilt(){const m=innerWidth/2;$$('.ec').forEach(e=>{const r=e.getBoundingClientRect(),d=Math.max(-1.4,Math.min(1.4,(r.left+r.width/2-m)/(r.width*1.1)));e.style.transform=`perspective(800px) rotateY(${-d*26}deg) scale(${1-Math.abs(d)*.13})`;e.style.opacity=1-Math.abs(d)*.35})}
+$('#car').addEventListener('scroll',tilt,{passive:true});addEventListener('resize',tilt);
+/* copy address */
+$('#cp').onclick=async()=>{const t=T[L].cpt,s=$('#cp span');try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}s.textContent=T[L].cpd;setTimeout(()=>s.textContent=T[L].cp,2000)};
+setL(L);
+</script>
+</body>
+</html>
